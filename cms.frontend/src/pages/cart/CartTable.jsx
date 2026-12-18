@@ -1,6 +1,5 @@
 ﻿import React from 'react';
-
-const API_URL = "https://localhost:7186";
+import { getAssetUrl } from '../../config';
 const formatVND = (n) => `${n.toLocaleString('vi-VN')} ₫`;
 
 const CartTable = ({ items, onIncrease, onDecrease, onRemove }) => {
@@ -29,7 +28,7 @@ const CartTable = ({ items, onIncrease, onDecrease, onRemove }) => {
                 <div className="d-flex align-items-center p-3 border-bottom cart-row-item" key={item.id}>
                     <div className="flex-grow-1 d-flex align-items-center">
                         <img
-                            src={`${API_URL}${item.imageUrl}`}
+                            src={getAssetUrl(item.imageUrl)}
                             alt={item.name}
                             className="rounded shadow-sm"
                             style={{ width: '70px', height: '70px', objectFit: 'cover', marginRight: '15px' }}

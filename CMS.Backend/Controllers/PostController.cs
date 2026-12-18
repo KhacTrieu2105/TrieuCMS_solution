@@ -143,5 +143,64 @@ namespace CMS.Backend.Controllers
             _context.SaveChanges();
             return RedirectToAction("Index");
         }
+
+        [HttpPost]
+        public async Task<IActionResult> UploadImage(IFormFile upload)
+        {
+            try
+            {
+                if (upload == null || upload.Length == 0)
+                {
+                    return BadRequest(new
+                    {
+                        uploaded = false,
+                        error = new
+                        {
+                            message = "Không có file."
+                        }
+                    });
+                }
+
+                string uploadFolder = Path.Combine(
+                    _webHostEnvironment.WebRootPath,
+                    "uploads"
+                );
+
+                if (!Directory.Exists(uploadFolder))
+                {
+                    Directory.CreateDirectory(uploadFolder);
+                }
+
+                string fileName =
+                    Guid.NewGuid().ToString() +
+                    Path.GetExtension(upload.FileName);
+
+                string filePath =
+                    Path.Combine(uploadFolder, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await upload.CopyToAsync(stream);
+                }
+
+                return Json(new
+                {
+                    uploaded = true,
+                    url = Url.Content("~/uploads/" + fileName)
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    uploaded = false,
+                    error = new
+                    {
+                        message = ex.Message
+                    }
+                });
+            }
+        }
     }
+
 }

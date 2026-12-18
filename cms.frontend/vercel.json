@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "CI=false npm run build",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://YOUR-RENDER-APP.onrender.com/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://YOUR-RENDER-APP.onrender.com/uploads/:path*"
+    },
+    {
+      "source": "/((?!api/|uploads/|static/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

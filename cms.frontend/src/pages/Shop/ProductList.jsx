@@ -1,8 +1,8 @@
 ﻿import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import productService from '../../services/productService';
-
-const API_URL = "https://localhost:7186";
+import noProduct from '../../assets/images/no-product.png';
+import { getAssetUrl } from '../../config';
 
 const ProductList = ({
     categoryId = null,
@@ -12,7 +12,6 @@ const ProductList = ({
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // PHÂN TRANG
     const [currentPage, setCurrentPage] = useState(1);
     const productsPerPage = 6;
 
@@ -62,15 +61,13 @@ const ProductList = ({
 
             try {
 
-                let data;
-
-                data = await productService.filterProducts(
+                const data = await productService.filterProducts(
                     categoryId,
                     priceRange.min,
                     priceRange.max
                 );
 
-                setProducts(data);
+                setProducts(data || []);
 
             } catch (error) {
 
@@ -81,16 +78,14 @@ const ProductList = ({
                 setLoading(false);
 
             }
+
         };
 
         fetchData();
 
     }, [categoryId, priceRange.min, priceRange.max]);
 
-    // PHÂN TRANG
-
     const indexOfLastProduct = currentPage * productsPerPage;
-
     const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
 
     const currentProducts = products.slice(
@@ -98,9 +93,7 @@ const ProductList = ({
         indexOfLastProduct
     );
 
-    const totalPages = Math.ceil(
-        products.length / productsPerPage
-    );
+    const totalPages = Math.ceil(products.length / productsPerPage);
 
     if (loading) {
         return (
@@ -113,19 +106,19 @@ const ProductList = ({
     return (
         <>
 
-            <div className="row row-cols-1 row-cols-md-3 g-4">
+            {
+                currentProducts.length > 0 ? (
 
-                {
-                    currentProducts.length > 0 ?
+                    <div className="row row-cols-1 row-cols-md-3 g-4">
 
-                        currentProducts.map(product => (
+                        {currentProducts.map(product => (
 
                             <div key={product.id} className="col">
 
                                 <div className="card h-100 shadow-sm border-0">
 
                                     <img
-                                        src={`${API_URL}${product.imageUrl}`}
+                                        src={getAssetUrl(product.imageUrl)}
                                         alt={product.name}
                                         className="card-img-top"
                                         style={{
@@ -168,39 +161,60 @@ const ProductList = ({
 
                             </div>
 
-                        ))
+                        ))}
 
-                        :
+                    </div>
 
-                        <p className="text-center w-100">
-                            Không tìm thấy sản phẩm nào phù hợp.
-                        </p>
-                }
+                ) : (
 
-            </div>
+                    <div
+                        className="d-flex flex-column justify-content-center align-items-center text-center"
+                        style={{
+                            minHeight: "500px",
+                            width: "100%"
+                        }}
+                    >
+
+                        <img
+                            src={noProduct}
+                            alt="Không tìm thấy"
+                            style={{
+                                width: "280px",
+                                maxWidth: "100%",
+                                marginBottom: "20px"
+                            }}
+                        />
+
+                        <h4 className="fw-bold text-secondary">
+                            Không tìm thấy sản phẩm nào phù hợp với tiêu chí của bạn.
+                        </h4>
+
+                    </div>
+
+                )
+            }
 
             {
-                totalPages > 1 &&
+                totalPages > 1 && currentProducts.length > 0 && (
 
-                <div className="d-flex justify-content-center mt-4">
+                    <div className="d-flex justify-content-center mt-4">
 
-                    <nav>
+                        <nav>
 
-                        <ul className="pagination">
+                            <ul className="pagination">
 
-                            <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+                                <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
 
-                                <button
-                                    className="page-link"
-                                    onClick={() => setCurrentPage(currentPage - 1)}
-                                >
-                                    «
-                                </button>
+                                    <button
+                                        className="page-link"
+                                        onClick={() => setCurrentPage(currentPage - 1)}
+                                    >
+                                        «
+                                    </button>
 
-                            </li>
+                                </li>
 
-                            {
-                                [...Array(totalPages)].map((_, index) => (
+                                {[...Array(totalPages)].map((_, index) => (
 
                                     <li
                                         key={index}
@@ -216,25 +230,26 @@ const ProductList = ({
 
                                     </li>
 
-                                ))
-                            }
+                                ))}
 
-                            <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
+                                <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
 
-                                <button
-                                    className="page-link"
-                                    onClick={() => setCurrentPage(currentPage + 1)}
-                                >
-                                    »
-                                </button>
+                                    <button
+                                        className="page-link"
+                                        onClick={() => setCurrentPage(currentPage + 1)}
+                                    >
+                                        »
+                                    </button>
 
-                            </li>
+                                </li>
 
-                        </ul>
+                            </ul>
 
-                    </nav>
+                        </nav>
 
-                </div>
+                    </div>
+
+                )
             }
 
         </>

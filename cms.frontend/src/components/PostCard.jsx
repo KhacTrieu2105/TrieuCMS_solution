@@ -1,7 +1,6 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
-
-const API_URL = "https://localhost:7186";
+import { getAssetUrl } from '../config';
 
 const PostCard = ({ post }) => {
     const { id, title, imageUrl, shortDescription, category, publishedAt } = post;
@@ -20,7 +19,7 @@ const PostCard = ({ post }) => {
         <div className="card h-100 border-0 shadow-sm overflow-hidden rounded-4 post-card">
             <div className="position-relative overflow-hidden">
                 <img
-                    src={`${API_URL}${imageUrl}`}
+                    src={getAssetUrl(imageUrl)}
                     alt={title}
                     className="card-img-top"
                     style={{ height: "200px", objectFit: "cover", transition: "transform 0.3s ease" }}

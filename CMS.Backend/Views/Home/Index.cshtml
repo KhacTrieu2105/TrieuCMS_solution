@@ -1,99 +1,131 @@
-﻿@model HomeViewModel
-@{
-    ViewData["Title"] = "Trang chủ - ThaiCMS Fashion";
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-md-2">
-            <div class="bg-primary text-white p-2 text-center rounded-top fw-bold">
-                <i class="bi bi-list"></i> DANH MỤC SP
-            </div>
-            <ul id="category-list" class="list-group border-0 shadow-sm">
-                <li class="list-group-item">Đang tải...</li>
-            </ul>
-        </div>
+<div class="container-fluid">
 
-        <div class="col-md-10">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="fw-bold">SẢN PHẨM NỔI BẬT</h4>
-                <span class="text-muted small">Hiển thị @Model.Products.Count() sản phẩm</span>
-            </div>
-
-            <div class="row row-cols-1 row-cols-md-4 g-4">
-                @foreach (var p in Model.Products)
-                {
-                    <div class="col">
-                        <div class="card h-100 shadow-sm border-0 transition-card">
-                            <img src="@p.ImageUrl" class="card-img-top" alt="@p.Name" style="height: 250px; object-fit: cover;">
-                            <div class="card-body">
-                                <h6 class="card-title text-truncate">@p.Name</h6>
-                                <p class="text-danger fw-bold mb-2">@p.Price.ToString("N0") ₫</p>
-                                <div class="d-flex gap-2">
-                                    <button class="btn btn-sm btn-outline-primary w-50">Chi tiết</button>
-                                    <button class="btn btn-sm btn-primary w-50">Mua ngay</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                }
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="container mt-5">
-    <div class="text-center mb-5">
-        <h2 class="fw-bold text-danger">XU HƯỚNG CÔNG NGHỆ</h2>
-        <hr class="w-25 mx-auto text-danger">
-    </div>
+    <h2 class="mb-4 fw-bold">
+        📊 BẢNG ĐIỀU KHIỂN
+    </h2>
 
     <div class="row g-4">
-        @foreach (var item in Model.Posts)
-        {
-            <div class="col-md-4">
-                <div class="card shadow-sm h-100 border-0 transition-card">
-                    <img src="@item.ImageUrl" class="card-img-top" alt="@item.Title" style="height: 200px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">@item.Title</h5>
-                        <p class="card-text text-muted small">@item.Content.Substring(0, Math.Min(item.Content.Length, 100))...</p>
-                        <a href="/Post/Details/@item.Id" class="btn btn-outline-danger btn-sm w-100">Đọc bài viết ➔</a>
-                    </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0 bg-primary text-white">
+                <div class="card-body">
+                    <h5>Tổng sản phẩm</h5>
+                    <h2>@ViewBag.TotalProducts</h2>
                 </div>
             </div>
-        }
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0 bg-success text-white">
+                <div class="card-body">
+                    <h5>Tổng bài viết</h5>
+                    <h2>@ViewBag.TotalPosts</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0 bg-warning text-dark">
+                <div class="card-body">
+                    <h5>Tổng khách hàng</h5>
+                    <h2>@ViewBag.TotalCustomers</h2>
+                </div>
+            </div>
+        </div>
+
     </div>
+
+    <div class="row mt-4 g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow border-0 bg-danger text-white">
+                <div class="card-body">
+                    <h5>Tổng đơn hàng</h5>
+                    <h2>@ViewBag.TotalOrders</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow border-0 bg-info text-white">
+                <div class="card-body">
+                    <h5>Doanh thu</h5>
+                    <h2>@String.Format("{0:N0} ₫", ViewBag.TotalRevenue)</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-md-12">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-dark text-white">
+
+                    Thống kê
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="myChart" height="90"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
-<style>
-    .transition-card {
-        transition: transform 0.3s ease;
-    }
+@section Scripts {
 
-        .transition-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        const ctx=document.getElementById('myChart');
+
+        new Chart(ctx,{
+
+        type:'bar',
+
+        data:{
+
+        labels:[
+        'Sản phẩm',
+        'Bài viết',
+        'Khách hàng',
+        'Đơn hàng'
+        ],
+
+        datasets:[{
+
+        label:'Số lượng',
+
+        data:[
+        @ViewBag.TotalProducts,
+        @ViewBag.TotalPosts,
+        @ViewBag.TotalCustomers,
+        @ViewBag.TotalOrders
+        ]
+
+        }]
+
         }
-</style>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        fetch('/api/CategoriesProducts') // Đường dẫn API của bạn
-            .then(response => response.json())
-            .then(data => {
-                const listContainer = document.getElementById('category-list');
-                listContainer.innerHTML = ''; // Xóa chữ "Đang tải..."
 
-                data.forEach(item => {
-                    const li = document.createElement('li');
-                    li.className = 'list-group-item list-group-item-action';
-                    li.textContent = item.name; // Tên danh mục từ API
-                    listContainer.appendChild(li);
-                });
-            })
-            .catch(error => {
-                console.error('Lỗi lấy danh mục:', error);
-                document.getElementById('category-list').innerHTML =
-                    '<li class="list-group-item text-danger">Không thể tải danh mục</li>';
-            });
-    });
-</script>
+        });
+
+    </script>
+
+}

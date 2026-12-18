@@ -1,7 +1,6 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
-
-const API_URL = "https://localhost:7186";
+import { getAssetUrl } from '../../config';
 
 // Dữ liệu mặc định nếu chưa truyền props.posts — thay bằng danh sách thật từ API khi có
 const defaultPosts = [
@@ -26,7 +25,7 @@ const BlogSidebar = ({ posts = defaultPosts }) => {
                             <Link to={`/Post/Details/${post.id}`} className="sidebar-post-link">
                                 <span className="sidebar-post-thumb">
                                     {post.imageUrl ? (
-                                        <img src={`${API_URL}${post.imageUrl}`} alt={post.title} />
+                                        <img src={getAssetUrl(post.imageUrl)} alt={post.title} />
                                     ) : (
                                         <i className="bi bi-journal-text"></i>
                                     )}

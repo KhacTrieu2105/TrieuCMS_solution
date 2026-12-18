@@ -1,7 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using CMS.Data; // Namespace chứa ApplicationDbContext của bạn
-using System.Linq;
+﻿using CMS.Data;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CMS.Backend.Controllers
 {
@@ -9,7 +7,6 @@ namespace CMS.Backend.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Tiêm DbContext vào Controller thông qua cơ chế Dependency Injection (DI)
         public HomeController(ApplicationDbContext context)
         {
             _context = context;
@@ -17,12 +14,23 @@ namespace CMS.Backend.Controllers
 
         public IActionResult Index()
         {
-            var model = new HomeViewModel
-            {
-                Products = _context.Products.Take(8).ToList(), // Lấy 8 sản phẩm
-                Posts = _context.Posts.OrderByDescending(p => p.CreatedDate).Take(3).ToList() // Lấy 3 bài viết
-            };
-            return View(model);
+            // Thống kê
+            ViewBag.TotalProducts = _context.Products.Count();
+
+            ViewBag.TotalPosts = _context.Posts.Count();
+
+            ViewBag.TotalCustomers = _context.Customers.Count();
+
+            ViewBag.TotalOrders = _context.Orders.Count();
+
+            ViewBag.TodayOrders = _context.Orders
+                .Count(x => x.OrderDate.Date == DateTime.Today);
+
+            // Tổng doanh thu
+            ViewBag.TotalRevenue = _context.OrderDetails
+                .Sum(x => (decimal?)(x.Quantity * x.UnitPrice)) ?? 0;
+
+            return View();
         }
     }
 }

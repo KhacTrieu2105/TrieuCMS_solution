@@ -1,7 +1,4 @@
-﻿import axios from 'axios'; // Đảm bảo bạn đã import axios hoặc axiosClient
-import axiosClient from '../api/axiosClient';
-
-const API_URL = "https://localhost:7186";
+﻿import axiosClient from '../api/axiosClient';
 
 const productService = {
 
@@ -13,11 +10,8 @@ const productService = {
         return axiosClient.get('/Products');
     },
 
-    getProductsByCategory: async (categoryId) => {
-        // Sửa 'product' thành 'Products' (thêm chữ 's')
-        // Sửa 'GetByCategory' thành 'categoryproduct' để khớp với Route bạn đã định nghĩa
-        const response = await axios.get(`https://localhost:7186/api/Products/categoryproduct/${categoryId}`);
-        return response.data;
+    getProductsByCategory: (categoryId) => {
+        return axiosClient.get(`/Products/categoryproduct/${categoryId}`);
     },
     // 3. Lấy sản phẩm chi tiết theo ID
     getProductById: (id) => {

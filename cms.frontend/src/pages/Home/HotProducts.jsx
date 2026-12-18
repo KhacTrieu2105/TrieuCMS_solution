@@ -1,11 +1,11 @@
 ﻿import React, { useState, useEffect } from 'react';
 import productService from '../../services/productService';
 import { Link } from 'react-router-dom';
+import { getAssetUrl } from '../../config';
 
 const HotProducts = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
-    const API_URL = "https://localhost:7186";
 
     useEffect(() => {
         const fetchData = async () => {
@@ -35,7 +35,7 @@ const HotProducts = () => {
                             <div key={product.id} className="col-md-4 mb-4">
                                 <div className="card h-100 border-0 shadow-sm transition-card">
                                     <img
-                                        src={`${API_URL}${product.imageUrl}`}
+                                        src={getAssetUrl(product.imageUrl)}
                                         alt={product.name}
                                         className="card-img-top"
                                     />

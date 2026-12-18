@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.git/
+cms.frontend/
+publish/
+packages/
+*.bacpac
+*.sql

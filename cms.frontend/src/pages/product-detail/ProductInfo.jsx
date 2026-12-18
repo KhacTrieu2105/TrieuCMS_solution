@@ -1,7 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
-const API_URL = "https://localhost:7186";
+import { getAssetUrl } from '../../config';
 
 
 
@@ -97,7 +96,7 @@ const ProductInfo = ({ product }) => {
             <div className="product-info-media">
                 {label && <span className={`category-ribbon ribbon-${categoryType}`}>{label}</span>}
                 {discount && <span className="discount-tag">-{discount}%</span>}
-                <img src={`${API_URL}${imageUrl}`} alt={name} />
+                <img src={getAssetUrl(imageUrl)} alt={name} />
             </div>
 
             {/* Body Section: Khớp với .product-info-body trong CSS */}

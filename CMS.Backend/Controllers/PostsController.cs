@@ -149,37 +149,6 @@ namespace CMS.Backend.Controllers
         //==========================
         // CKEDITOR UPLOAD IMAGE
         //==========================
-        [HttpPost("upload")]
-        public async Task<IActionResult> UploadImage(IFormFile upload)
-        {
-            if (upload == null || upload.Length == 0)
-                return BadRequest();
-
-            string uploadFolder = Path.Combine(
-                _webHostEnvironment.WebRootPath,
-                "uploads");
-
-            if (!Directory.Exists(uploadFolder))
-            {
-                Directory.CreateDirectory(uploadFolder);
-            }
-
-            string fileName =
-                Guid.NewGuid().ToString() +
-                Path.GetExtension(upload.FileName);
-
-            string filePath =
-                Path.Combine(uploadFolder, fileName);
-
-            using (var stream = new FileStream(filePath, FileMode.Create))
-            {
-                await upload.CopyToAsync(stream);
-            }
-
-            return Ok(new
-            {
-                url = "/uploads/" + fileName
-            });
-        }
+       
     }
 }

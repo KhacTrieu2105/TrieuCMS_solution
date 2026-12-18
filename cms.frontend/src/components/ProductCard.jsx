@@ -1,7 +1,6 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
-
-const API_URL = "https://localhost:7186";
+import { getAssetUrl } from '../config';
 
 const ProductCard = ({ product }) => {
     const {
@@ -38,7 +37,7 @@ const ProductCard = ({ product }) => {
                 {tag && <span className="product-tag">{tag}</span>}
                 {discount && <span className="discount-tag">-{discount}%</span>}
                 <img
-                    src={`${API_URL}${imageUrl}`}
+                    src={getAssetUrl(imageUrl)}
                     alt={name}
                     loading="lazy"
                 />

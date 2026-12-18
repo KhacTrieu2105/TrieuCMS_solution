@@ -1,7 +1,7 @@
-﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { API_URL, getAssetUrl } from '../../config';
 
-const API_URL = "https://localhost:7186";
 const AUTOPLAY_MS = 5000;
 
 const HeroBanner = ({ autoplay = true }) => {
@@ -11,7 +11,7 @@ const HeroBanner = ({ autoplay = true }) => {
     const [isPaused, setIsPaused] = useState(false);
 
     useEffect(() => {
-        fetch(`${API_URL}/api/advertisements`)
+        fetch(`${API_URL}/api/advertisements`, { credentials: 'include' })
             .then(res => {
                 if (!res.ok) throw new Error("Network response was not ok");
                 return res.json();
@@ -58,7 +58,7 @@ const HeroBanner = ({ autoplay = true }) => {
                 {slides.map((slide, i) => (
                     <div className={`hero-slide theme-${slide.theme}`} key={slide.id || i}>
                         {slide.imageUrl ? (
-                            <img src={`${API_URL}${slide.imageUrl}`} alt={slide.title} className="hero-watermark-img" />
+                            <img src={getAssetUrl(slide.imageUrl)} alt={slide.title} className="hero-watermark-img" />
                         ) : (
                             <i className={`bi ${slide.icon} hero-watermark`}></i>
                         )}

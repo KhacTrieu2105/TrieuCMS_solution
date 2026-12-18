@@ -41,35 +41,35 @@ namespace CMS.Backend.Controllers
             if (customer != null) customer.Password = string.Empty;
             return customer == null ? NotFound() : View(customer);
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Edit(Customer customer)
         {
-            if (ModelState.IsValid)
+            ModelState.Remove("Password");
+
+            if (!ModelState.IsValid)
+                return View(customer);
+
+            var existingCustomer = _context.Customers.Find(customer.Id);
+
+            if (existingCustomer == null)
+                return NotFound();
+
+            existingCustomer.FullName = customer.FullName;
+            existingCustomer.Email = customer.Email;
+            existingCustomer.Phone = customer.Phone;
+            existingCustomer.Address = customer.Address;
+
+            if (!string.IsNullOrWhiteSpace(customer.Password))
             {
-                var existingCustomer = _context.Customers.Find(customer.Id);
-                if (existingCustomer == null) return NotFound();
-
-                // Cập nhật các trường thông tin cơ bản
-                existingCustomer.FullName = customer.FullName;
-                existingCustomer.Email = customer.Email;
-                existingCustomer.Phone = customer.Phone;
-                existingCustomer.Address = customer.Address;
-
-                // Chỉ mã hóa nếu Admin nhập mật khẩu mới
-                if (!string.IsNullOrWhiteSpace(customer.Password))
-                {
-                    existingCustomer.Password = BCrypt.Net.BCrypt.HashPassword(customer.Password);
-                }
-
-                _context.Customers.Update(existingCustomer);
-                _context.SaveChanges();
-                return RedirectToAction(nameof(Index));
+                existingCustomer.Password =
+                    BCrypt.Net.BCrypt.HashPassword(customer.Password);
             }
-            return View(customer);
-        }
 
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(Index));
+        }
         // --- DELETE ---
         public IActionResult Delete(int id)
         {

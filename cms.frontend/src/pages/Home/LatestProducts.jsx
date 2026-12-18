@@ -1,8 +1,7 @@
 ﻿import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import productService from "../../services/productService";
-
-const API_URL = "https://localhost:7186";
+import { getAssetUrl } from "../../config";
 
 const LatestProducts = () => {
 
@@ -52,7 +51,7 @@ const LatestProducts = () => {
                             <div className="card h-100">
 
                                 <img
-                                    src={`${API_URL}${product.imageUrl}`}
+                                    src={getAssetUrl(product.imageUrl)}
                                     className="card-img-top"
                                     style={{
                                         height: 220,
